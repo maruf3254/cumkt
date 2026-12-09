@@ -1801,6 +1801,25 @@ input::placeholder{color:#a1aab5}
 .s6 td:first-child{overflow-wrap:normal;word-break:normal}
 
 /* =================================
+   PDF EXPORT STAGE (html2pdf temporary container)
+   Pins the capture container to the top-left corner at exactly A4 size,
+   so the result no longer depends on the phone's viewport width.
+================================= */
+
+.html2pdf__overlay{
+  position:fixed!important;left:0!important;top:0!important;
+  right:auto!important;bottom:auto!important;
+  width:100%!important;height:100%!important;
+  overflow:hidden!important;display:block!important;
+}
+.html2pdf__container{
+  position:absolute!important;left:0!important;top:0!important;
+  right:auto!important;bottom:auto!important;
+  margin:0!important;padding:0!important;transform:none!important;
+  width:210mm!important;max-width:none!important;height:auto!important;
+}
+
+/* =================================
    PRINT — only affects printing, never the live preview
 ================================= */
 
@@ -2615,6 +2634,10 @@ async function renderPdfBlob(node,filename,scale,w,h){
       backgroundColor:"#ffffff",
       scrollX:0,
       scrollY:0,
+      x:0,                         // container is pinned at (0,0): never crop from a shifted origin
+      y:0,
+      width:Math.ceil(w),
+      height:Math.ceil(h),
       logging:false,
       imageTimeout:15000,
       windowWidth:Math.max(1000,w+50),
