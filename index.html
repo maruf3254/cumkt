@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+<!-- <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -1301,6 +1301,1588 @@ function resetForm(){
 
   try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
 
+  applyData(defaults());
+  current = STYLES[0].id;
+  clearErrors();
+  markActiveStyle();
+  render();
+  setStatus("Form reset.","ok");
+}
+
+$("dlBtn").addEventListener("click",downloadPDF);
+$("shareBtn").addEventListener("click",sharePDF);
+$("printBtn").addEventListener("click",printCover);
+$("resetBtn").addEventListener("click",resetForm);
+
+/* ============ INIT ============ */
+
+applyData(defaults());
+restore();
+if(!$("sdate").value) $("sdate").value = todayISO();
+markActiveStyle();
+render();
+
+logoPromise.then(()=>{
+  render();
+  if(logo.status === "failed"){
+    setStatus("The university logo could not be loaded (check your connection or the logo URL). A placeholder seal is shown.","warn");
+  }
+});
+
+ensureFonts().then(()=>render());
+if(document.fonts && document.fonts.addEventListener){
+  document.fonts.addEventListener("loadingdone",()=>render());
+}
+</script>
+
+</body>
+</html> -->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f0f2f5">
+<title>CU Academic Cover Page Generator</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,500;1,600&family=Roboto+Slab:wght@400;600;700;800&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;0,800;1,400;1,600&family=DM+Serif+Display:ital@0;1&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600;1,700&display=swap" rel="stylesheet">
+
+<style>
+*{box-sizing:border-box}
+
+/* Stops mobile browsers (Android Chrome "font boosting", iOS) from inflating
+   text inside the wide A4 sheet, which caused overflow/cropping in the PDF */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+body{
+  margin:0;padding:22px;background:#f0f2f5;
+  color:#202833;font-family:"Lato",Arial,sans-serif;
+}
+
+button,input,select{font:inherit}
+
+/* =================================
+   APP INTERFACE
+================================= */
+
+.wrap{
+  max-width:1320px;margin:auto;
+  display:grid;grid-template-columns:380px minmax(0,1fr);
+  gap:22px;align-items:start;
+}
+
+.panel{
+  background:#fff;border:1px solid #e8ebef;
+  border-radius:12px;padding:22px;
+  box-shadow:0 3px 16px rgba(0,0,0,.045);
+}
+
+.form{
+  position:sticky;top:18px;
+  max-height:calc(100vh - 36px);overflow:auto;
+}
+
+.heading{display:flex;align-items:center;gap:10px}
+.heading-icon{
+  width:38px;height:38px;display:grid;place-items:center;
+  background:#edf1f5;border-radius:9px;font-size:19px;flex:none;
+}
+h2{margin:0;font-size:19px;color:#1c3047}
+.subtitle{font-size:12px;color:#788493;line-height:1.6}
+
+.intro{
+  margin-top:16px;background:#f5f7f9;
+  border:1px solid #e9edf1;border-radius:8px;
+  padding:12px;font-size:13px;line-height:1.8;color:#526071;
+}
+
+.section{margin-top:24px;padding-top:17px;border-top:1px solid #e4e8ed}
+.section-title{
+  font-size:11px;font-weight:900;letter-spacing:1.5px;
+  text-transform:uppercase;color:#52677d;margin-bottom:6px;
+}
+
+label{display:block;font-size:12px;font-weight:700;color:#344254;margin-top:14px}
+.req{color:#b3392f;margin-left:2px}
+
+input,select{
+  display:block;width:100%;margin-top:6px;height:41px;
+  padding:9px 11px;border:1px solid #dce2e8;
+  border-radius:7px;outline:none;background:#fff;
+  color:#253448;font-size:13px;
+}
+
+input:focus,select:focus{
+  border-color:#526c87;box-shadow:0 0 0 3px rgba(55,86,117,.1);
+}
+
+input.invalid,select.invalid{border-color:#c2493f;background:#fff9f8}
+input.invalid:focus,select.invalid:focus{box-shadow:0 0 0 3px rgba(194,73,63,.12)}
+input::placeholder{color:#a1aab5}
+
+.err{color:#b3392f;font-size:11px;margin-top:4px;min-height:0}
+.err:empty{display:none}
+
+.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+
+.sty{
+  border:1.5px solid #e2e6eb;border-radius:8px;
+  padding:9px;cursor:pointer;background:#fff;
+  text-align:left;color:#536071;transition:.2s;position:relative;
+}
+.sty:hover{border-color:#8a98a8}
+.sty:focus-visible{outline:3px solid rgba(55,86,117,.25);outline-offset:1px}
+.sty.active{border-color:#192f47;background:#f3f6f9;color:#1c3047;box-shadow:0 0 0 2px #192f47 inset}
+.sty.active::after{
+  content:"✓";position:absolute;top:6px;right:6px;
+  width:18px;height:18px;border-radius:50%;
+  background:#192f47;color:#fff;font-size:11px;font-weight:700;
+  display:grid;place-items:center;
+}
+.sty i{
+  display:block;width:100%;height:48px;
+  border:1px solid #e5e5e5;border-radius:5px;margin-bottom:7px;
+}
+.sty strong{display:block;font-size:11px;font-weight:900}
+.sty small{display:block;font-size:10px;margin-top:3px;color:#87919d;line-height:1.4}
+
+.btn{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  width:100%;padding:13px 14px;border-radius:8px;
+  font-size:14px;font-weight:700;cursor:pointer;
+  border:1px solid transparent;transition:.2s;
+}
+.btn:focus-visible{outline:3px solid rgba(55,86,117,.3);outline-offset:2px}
+.btn-primary{background:#192f47;color:#fff;margin-top:26px}
+.btn-primary:hover{background:#294965}
+.btn-secondary{background:#fff;color:#192f47;border-color:#c9d1da}
+.btn-secondary:hover{background:#f3f6f9;border-color:#8a98a8}
+.btn-wa{background:#1faa59;color:#fff;margin-top:9px}
+.btn-wa:hover{background:#178f4a}
+.btn-ghost{background:#fff;color:#8a3a3a;border-color:#e6d3d3}
+.btn-ghost:hover{background:#fdf5f5;border-color:#c99a9a}
+.btn:disabled{opacity:.6;cursor:wait}
+.btn-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+
+.status{
+  display:none;margin-top:12px;padding:9px 11px;border-radius:7px;
+  font-size:12px;line-height:1.55;
+}
+.status.show{display:block}
+.status.ok{background:#eef6f0;color:#2a5a37;border:1px solid #cfe5d5}
+.status.warn{background:#fff7e8;color:#7a5a12;border:1px solid #efdcae}
+.status.error{background:#fdf1ef;color:#8d2f27;border:1px solid #efcdc9}
+.status.info{background:#eef3f8;color:#2d4a66;border:1px solid #d3dfeb}
+.status a{color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px}
+
+.help a{color:#3d5a78;font-weight:700}
+.designer{
+  margin-top:16px;padding:12px 14px;text-align:center;
+  background:#192f47;color:#fff;border-radius:9px;
+  font-size:14px;font-weight:700;letter-spacing:.3px;line-height:1.5;
+}
+.designer a{color:#fff;font-weight:900;font-size:17px;text-decoration:underline;text-underline-offset:3px}
+.designer a:hover{color:#cfe3f7}
+.designer span{display:block;font-size:11px;font-weight:700;opacity:.8;letter-spacing:1px}
+.hint{font-size:11px;color:#8a95a1;margin-top:4px}
+.help{text-align:center;font-size:10px;color:#929ba6;margin-top:10px;line-height:1.6}
+
+.preview-box{min-width:0;overflow:hidden}
+.preview-heading{display:flex;align-items:center;justify-content:space-between;margin-bottom:15px}
+.preview-heading h3{font-size:15px;margin:0;color:#263b52}
+.preview-heading span{font-size:11px;color:#87919d;background:#f2f4f6;padding:6px 9px;border-radius:5px}
+
+#holder{width:100%;overflow:hidden;background:#e9edf1;border-radius:7px;padding:12px}
+#scaler{width:210mm;transform-origin:top left}
+#scaler #cover{box-shadow:0 2px 14px rgba(0,0,0,.18)}
+
+/* =================================
+   COMMON A4 DOCUMENT
+   Pure black & white
+================================= */
+
+#cover{
+  width:210mm;height:297mm;
+  position:relative;overflow:hidden;background:#fff;color:#111;
+  display:flex;flex-direction:column;isolation:isolate;
+  --k:1;--kh:1;
+  font-family:var(--f-body);
+  font-size:calc(var(--body) * var(--k));
+  -webkit-text-size-adjust:100%;text-size-adjust:100%;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+}
+#cover *{box-sizing:border-box}
+
+.cv .outer-frame{position:absolute;pointer-events:none;z-index:5}
+.cv .inner-frame{position:absolute;pointer-events:none;z-index:5}
+
+.cv .head{position:relative;z-index:1}
+.cv .logo{
+  width:var(--logo);height:var(--logo);
+  object-fit:contain;display:block;flex:none;
+}
+.cv .logo-fallback{
+  border:2.5px solid #111;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--f-head);font-weight:800;
+  font-size:calc(var(--logo) * 0.9);line-height:1;color:#111;
+}
+.cv .logo-fallback{font-size:26pt;letter-spacing:1px}
+
+.cv .uni{
+  font-family:var(--f-head);
+  font-size:calc(var(--uni) * var(--kh));
+  font-weight:var(--uni-w);letter-spacing:var(--uni-ls);
+  line-height:var(--uni-lh);text-transform:uppercase;
+  text-wrap:balance;
+}
+.cv .dept{
+  font-family:var(--f-dept);
+  font-size:calc(var(--dept) * var(--kh));
+  font-weight:var(--dept-w);letter-spacing:var(--dept-ls);
+  line-height:1.4;text-transform:uppercase;margin-top:3mm;
+}
+
+.cv .main{
+  position:relative;z-index:1;flex:1;min-height:0;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+
+.cv .course{
+  flex:1 0 auto;display:flex;flex-direction:column;justify-content:center;
+  padding:calc(6mm * var(--k)) 0;text-align:center;
+}
+.cv .course-label{
+  font-size:calc(var(--clabel) * var(--k));
+  font-style:italic;margin-bottom:calc(3mm * var(--k));
+}
+.cv .course-title{
+  font-family:var(--f-head);
+  font-size:calc(var(--course) * var(--k));
+  font-weight:var(--course-w);letter-spacing:var(--course-ls);
+  line-height:var(--course-lh);overflow-wrap:anywhere;
+}
+.cv .course-code{
+  font-size:calc(var(--code) * var(--k));
+  font-weight:700;margin-top:calc(2.5mm * var(--k));
+}
+.cv .topic-wrap{margin-top:calc(7mm * var(--k))}
+.cv .topic-label{
+  font-size:calc(var(--tlabel) * var(--k));
+  font-weight:700;letter-spacing:2px;text-transform:uppercase;
+}
+.cv .topic{
+  font-size:calc(var(--topic) * var(--k));
+  font-weight:700;line-height:1.4;
+  margin-top:calc(1.8mm * var(--k));overflow-wrap:anywhere;
+}
+
+.cv .sections{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:calc(12mm * var(--k));
+  margin-top:calc(4mm * var(--k));
+}
+.cv .card{min-width:0}
+.cv .card h4{
+  font-family:var(--f-head);
+  font-size:calc(var(--sec) * var(--k));
+  font-weight:var(--sec-w);letter-spacing:var(--sec-ls);
+  text-transform:uppercase;margin:0 0 calc(3mm * var(--k));
+  padding-bottom:calc(2.2mm * var(--k));
+  border-bottom:1.5px solid #111;
+}
+
+.cv table{
+  width:100%;border-collapse:collapse;table-layout:fixed;
+  font-size:calc(var(--body) * var(--k));line-height:var(--lh);
+}
+.cv td{
+  padding:calc(var(--row) * var(--k)) var(--col-pad);
+  vertical-align:top;overflow-wrap:anywhere;word-break:break-word;
+  border-bottom:var(--row-line);
+}
+.cv td:first-child{width:var(--lab);font-weight:700}
+.cv td:nth-child(2){width:5mm;text-align:center;padding-left:0;padding-right:0}
+
+.cv .footer{
+  margin-top:calc(8mm * var(--k));padding-top:calc(3mm * var(--k));
+  text-align:center;
+}
+.cv .submission-date{
+  font-size:calc((var(--foot) + 1pt) * var(--k));
+  font-weight:700;margin-bottom:calc(4mm * var(--k));
+}
+.cv .footer-rule{width:65mm;border-top:1px solid #777;margin:0 auto calc(3mm * var(--k))}
+.cv .footer-text{font-size:calc(var(--foot) * var(--k));font-style:italic}
+
+/* =================================
+   STYLE 1 — CLASSIC UNIVERSITY
+   Lato · centered · double border · side-by-side columns
+================================= */
+
+.s1{
+  --f-body:"Lato",Arial,sans-serif;
+  --f-head:"Lato",Arial,sans-serif;
+  --f-dept:"Lato",Arial,sans-serif;
+  --uni:26pt;--uni-w:900;--uni-ls:1px;--uni-lh:1.2;
+  --dept:15pt;--dept-w:700;--dept-ls:2px;
+  --clabel:12pt;--course:29pt;--course-w:900;--course-ls:0;--course-lh:1.15;
+  --code:16pt;--tlabel:10.5pt;--topic:15pt;
+  --sec:13pt;--sec-w:900;--sec-ls:1.4px;
+  --body:12.5pt;--lh:1.35;--row:2.6mm;--col-pad:1mm;
+  --row-line:1px dotted #888;--lab:35%;--foot:11pt;--logo:34mm;
+  padding:19mm 21mm 16mm;
+}
+.s1 .outer-frame{inset:6mm;border:2.5px solid #111}
+.s1 .inner-frame{inset:9.5mm;border:1px solid #777}
+.s1 .head{text-align:center}
+.s1 .logo{margin:0 auto 8mm}
+.s1 .rule{width:90mm;height:6px;margin:7mm auto 0;border-top:2px solid #111;border-bottom:1px solid #111}
+.s1 .topic-wrap{
+  align-self:center;max-width:150mm;
+  border-top:1px solid #111;border-bottom:1px solid #111;
+  padding:calc(4mm * var(--k)) 6mm;
+}
+
+/* =================================
+   STYLE 2 — TRADITIONAL ACADEMIC
+   Times New Roman · stacked information
+================================= */
+
+.s2{
+  --f-body:"Times New Roman",Times,"Liberation Serif",serif;
+  --f-head:"Times New Roman",Times,"Liberation Serif",serif;
+  --f-dept:"Times New Roman",Times,"Liberation Serif",serif;
+  --uni:26pt;--uni-w:700;--uni-ls:1px;--uni-lh:1.2;
+  --dept:16pt;--dept-w:700;--dept-ls:2px;
+  --clabel:13pt;--course:28pt;--course-w:700;--course-ls:0;--course-lh:1.15;
+  --code:16pt;--tlabel:12pt;--topic:16pt;
+  --sec:14pt;--sec-w:700;--sec-ls:1.5px;
+  --body:13.5pt;--lh:1.3;--row:2mm;--col-pad:1mm;
+  --row-line:0 none;--lab:36%;--foot:11.5pt;--logo:32mm;
+  padding:20mm 22mm 17mm;
+}
+.s2 .outer-frame{inset:6mm;border:4px double #171717}
+.s2 .inner-frame{inset:10.5mm;border:1px solid #999}
+.s2 .head{text-align:center}
+.s2 .logo{margin:0 auto 8mm}
+.s2 .rule{width:85mm;height:6px;margin:7mm auto 0;border-top:2px solid #111;border-bottom:1px solid #111}
+.s2 .topic-label{text-transform:none;letter-spacing:.3px;font-style:italic;font-weight:400}
+.s2 .sections{display:flex;flex-direction:column;gap:calc(6mm * var(--k))}
+.s2 .card h4{border-bottom:0;text-decoration:underline;padding-bottom:0;margin-bottom:calc(2mm * var(--k))}
+.s2 .footer-rule{width:70mm}
+
+/* =================================
+   STYLE 3 — ELEGANT SERIF
+   Playfair Display + Libre Baskerville
+================================= */
+
+.s3{
+  --f-body:"Libre Baskerville",Georgia,serif;
+  --f-head:"Playfair Display",Georgia,serif;
+  --f-dept:"Libre Baskerville",Georgia,serif;
+  --uni:25pt;--uni-w:700;--uni-ls:1.2px;--uni-lh:1.25;
+  --dept:12.5pt;--dept-w:400;--dept-ls:2.2px;
+  --clabel:11pt;--course:29pt;--course-w:700;--course-ls:0;--course-lh:1.18;
+  --code:14pt;--tlabel:10pt;--topic:13.5pt;
+  --sec:15pt;--sec-w:600;--sec-ls:.5px;
+  --body:11.5pt;--lh:1.45;--row:2.8mm;--col-pad:1mm;
+  --row-line:1px solid #bbb;--lab:40%;--foot:10.5pt;--logo:32mm;
+  padding:19mm 21mm 16mm;
+}
+.s3 .outer-frame{inset:6mm;border:1px solid #222}
+.s3 .inner-frame{inset:8.5mm;border:1px solid #aaa}
+.s3 .head{text-align:center}
+.s3 .logo{margin:0 auto 8mm}
+.s3 .rule{width:75mm;border-top:1px solid #222;margin:7mm auto 0}
+.s3 .rule:after{content:"";display:block;width:75%;margin:3px auto 0;border-top:1px solid #777}
+.s3 .course-in{
+  padding:calc(7mm * var(--k)) 5mm;
+  border-top:1px solid #aaa;border-bottom:1px solid #aaa;
+}
+.s3 .course-code{font-family:var(--f-body)}
+.s3 .topic{font-weight:400;font-style:italic}
+.s3 .topic-label{font-weight:700;letter-spacing:2.5px}
+.s3 .sections{gap:0}
+.s3 .card:first-child{padding-right:7mm;border-right:1px solid #aaa}
+.s3 .card:last-child{padding-left:8mm}
+.s3 .card h4{
+  text-transform:none;font-style:italic;text-align:center;
+  border-bottom:1px solid #222;
+}
+.s3 td:first-child{font-weight:700}
+.s3 .footer-rule{width:40mm}
+
+/* =================================
+   STYLE 5 — EDITORIAL MINIMAL
+   DM Serif Display + Cormorant Garamond
+================================= */
+
+.s5{
+  --f-body:"Cormorant Garamond",Georgia,serif;
+  --f-head:"DM Serif Display",Georgia,serif;
+  --f-dept:"Cormorant Garamond",Georgia,serif;
+  --uni:26pt;--uni-w:400;--uni-ls:.6px;--uni-lh:1.15;
+  --dept:14.5pt;--dept-w:700;--dept-ls:3px;
+  --clabel:12pt;--course:30pt;--course-w:400;--course-ls:0;--course-lh:1.08;
+  --code:17pt;--tlabel:12pt;--topic:17pt;
+  --sec:15pt;--sec-w:400;--sec-ls:.3px;
+  --body:14.5pt;--lh:1.3;--row:1.8mm;--col-pad:1mm;
+  --row-line:1px solid #bbb;--lab:32%;--foot:12pt;--logo:28mm;
+  padding:18mm 22mm 16mm;font-weight:600;
+}
+.s5 .outer-frame{inset:6mm;border:1px solid #222}
+.s5 .inner-frame{inset:8.5mm;border:1px solid #aaa}
+.s5 .head{text-align:left;padding-bottom:6mm;border-bottom:1px solid #222}
+.s5 .logo{margin:0 0 6mm}
+.s5 .rule{width:30mm;border-top:4px solid #171717;margin-top:5mm}
+.s5 .course{text-align:left}
+.s5 .course-label{
+  font-style:normal;text-transform:uppercase;letter-spacing:2.5px;font-weight:700;
+}
+.s5 .course-code{font-weight:700;letter-spacing:.5px}
+.s5 .topic-label{letter-spacing:2.5px}
+.s5 .topic{font-style:italic;font-weight:600;max-width:150mm}
+.s5 .sections{display:flex;flex-direction:column;gap:calc(5mm * var(--k))}
+.s5 .card{
+  display:grid;grid-template-columns:36mm 1fr;gap:0 6mm;
+  border-top:1px solid #111;padding-top:calc(3mm * var(--k));
+}
+.s5 .card h4{
+  text-transform:none;border:0;padding:0;margin:0;
+  line-height:1.2;
+}
+.s5 .footer{
+  display:flex;justify-content:space-between;align-items:baseline;gap:8mm;
+  text-align:left;border-top:1px solid #222;
+}
+.s5 .submission-date{margin:0}
+.s5 .footer-rule{display:none}
+.s5 .footer-text{font-style:italic;text-align:right}
+
+/* =================================
+   STYLE 6 — SLAB DOTTED
+   Roboto Slab + Source Sans 3 · dotted dividers
+================================= */
+
+.s6{
+  --f-body:"Source Sans 3",Arial,sans-serif;
+  --f-head:"Roboto Slab",Georgia,serif;
+  --f-dept:"Roboto Slab",Georgia,serif;
+  --uni:25pt;--uni-w:800;--uni-ls:.8px;--uni-lh:1.2;
+  --dept:13pt;--dept-w:600;--dept-ls:2px;
+  --clabel:11.5pt;--course:28pt;--course-w:700;--course-ls:0;--course-lh:1.15;
+  --code:15pt;--tlabel:10.5pt;--topic:14.5pt;
+  --sec:13pt;--sec-w:700;--sec-ls:1.5px;
+  --body:11.5pt;--lh:1.35;--row:2.5mm;--col-pad:1mm;
+  --row-line:1px dotted #444;--lab:38%;--foot:11pt;--logo:33mm;
+  padding:19mm 21mm 16mm;
+}
+.s6 .outer-frame{inset:6mm;border:2px solid #111}
+.s6 .inner-frame{inset:8.5mm;border:1px dotted #555}
+.s6 .head{text-align:center}
+.s6 .logo{margin:0 auto 7mm}
+.s6 .rule{width:100%;margin:6mm 0 0;border-top:2px dotted #111}
+.s6 .sections{
+  gap:0;margin-top:0;
+  border-top:2px dotted #111;padding-top:calc(5mm * var(--k));
+}
+.s6 .card:first-child{padding-right:7mm;border-right:2px dotted #111}
+.s6 .card:last-child{padding-left:8mm}
+.s6 .card h4{text-align:center;border-bottom:2px dotted #111}
+.s6 .footer{margin-top:calc(6mm * var(--k));border-top:2px dotted #111}
+.s6 .footer-rule{display:none}
+.s6 td:first-child{overflow-wrap:normal;word-break:normal}
+
+/* =================================
+   PRINT — only affects printing, never the live preview
+================================= */
+
+@page{size:A4 portrait;margin:0}
+
+@media print{
+  html,body{
+    margin:0!important;padding:0!important;background:#fff!important;
+    height:auto!important;
+    -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  }
+  .form,.preview-heading,.preview-box>.help{display:none!important}
+  .wrap{display:block!important;max-width:none!important;margin:0!important}
+  .panel.preview-box{
+    border:0!important;box-shadow:none!important;border-radius:0!important;
+    padding:0!important;background:none!important;overflow:visible!important;
+  }
+  #holder{
+    padding:0!important;background:none!important;border-radius:0!important;
+    height:auto!important;overflow:visible!important;
+  }
+  #scaler{transform:none!important;margin:0!important;width:210mm!important}
+  #scaler #cover{box-shadow:none!important}
+  #cover{height:296.5mm!important;break-after:avoid;page-break-after:avoid;break-inside:avoid}
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width:980px){
+  body{padding:12px}
+  .wrap{grid-template-columns:1fr}
+  .form{position:static;max-height:none;overflow:visible}
+}
+
+@media(max-width:480px){
+  .panel{padding:15px}
+  .preview-heading h3{font-size:13px}
+  #holder{padding:6px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<section class="panel form">
+
+  <div class="heading">
+    <div class="heading-icon">▤</div>
+    <div>
+      <h2>Academic Cover Generator</h2>
+      <div class="subtitle">Professional university cover pages</div>
+    </div>
+  </div>
+
+  <div class="intro">
+    <strong>University of Chittagong</strong><br>
+    Department of Marketing<br>
+    <span class="subtitle">University information and logo are fixed.</span>
+  </div>
+
+  <div class="section">
+    <div class="section-title">01 · Design Collection</div>
+    <div class="styles" id="styles"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">02 · Assignment Information</div>
+
+    <label for="atitle">Assignment Topic<span class="req">*</span></label>
+    <input type="text" id="atitle" placeholder="Enter assignment topic" autocomplete="off">
+    <div class="err" id="err-atitle"></div>
+
+    <label for="ctitle">Course Title<span class="req">*</span></label>
+    <input type="text" id="ctitle" placeholder="Course title" autocomplete="off">
+    <div class="err" id="err-ctitle"></div>
+
+    <label for="ccode">Course Code<span class="req">*</span></label>
+    <input type="text" id="ccode" placeholder="Course code" autocomplete="off">
+    <div class="err" id="err-ccode"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">03 · Submitted To</div>
+
+    <label for="tname">Teacher Name<span class="req">*</span></label>
+    <input type="text" id="tname" list="teachers" placeholder="Select from list or type a name" autocomplete="off">
+    <datalist id="teachers"></datalist>
+    <div class="hint">Pick a teacher from the list (designation fills automatically) or type any name.</div>
+    <div class="err" id="err-tname"></div>
+
+    <label for="tdes">Designation<span class="req">*</span></label>
+    <select id="tdes">
+      <option value="">Select Designation</option>
+      <option>Professor</option>
+      <option>Associate Professor</option>
+      <option>Assistant Professor</option>
+      <option>Senior Lecturer</option>
+      <option>Lecturer</option>
+      <option>Adjunct Faculty</option>
+    </select>
+    <div class="err" id="err-tdes"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">04 · Submitted By</div>
+
+    <label for="sname">Student Name<span class="req">*</span></label>
+    <input type="text" id="sname" placeholder="Enter your full name" autocomplete="off">
+    <div class="err" id="err-sname"></div>
+
+    <label for="sid">Student ID<span class="req">*</span></label>
+    <input type="text" id="sid" placeholder="Enter your student ID" autocomplete="off">
+    <div class="err" id="err-sid"></div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">05 · Submission Date</div>
+    <label for="sdate">Date of Submission<span class="req">*</span></label>
+    <input type="date" id="sdate">
+    <div class="err" id="err-sdate"></div>
+  </div>
+
+  <button class="btn btn-primary" id="dlBtn" type="button">↓ &nbsp;Download A4 PDF</button>
+
+  <button class="btn btn-wa" id="shareBtn" type="button">➤ &nbsp;Share PDF on WhatsApp</button>
+
+  <div class="btn-row">
+    <button class="btn btn-secondary" id="printBtn" type="button">⎙ &nbsp;Print A4</button>
+    <button class="btn btn-ghost" id="resetBtn" type="button">↺ &nbsp;Reset Form</button>
+  </div>
+
+  <div class="status" id="status" role="status" aria-live="polite"></div>
+
+  <div class="help">
+    A4 Portrait · Black &amp; White · One page<br>
+    Your entries are saved automatically in this browser.
+  </div>
+
+  <div class="designer">
+    Designed by
+    <a href="https://www.linkedin.com/in/ismatulmaruf/" target="_blank" rel="noopener"> Maruf</a> (31<sup>st</sup> Batch)
+    <span>LinkedIn ↗</span>
+  </div>
+
+</section>
+
+<section class="panel preview-box" id="previewBox">
+
+  <div class="preview-heading">
+    <h3>Live Preview</h3>
+    <span>A4 · 210 × 297 mm</span>
+  </div>
+
+  <div id="holder">
+    <div id="scaler">
+      <div id="cover" class="cv s2"></div>
+    </div>
+  </div>
+
+  <div class="help">Changes appear automatically in the preview.</div>
+
+</section>
+
+</div>
+
+<script>
+"use strict";
+
+/* ============ FIXED UNIVERSITY DATA ============ */
+
+const UNI  = "UNIVERSITY OF CHITTAGONG";
+const DEPT = "DEPARTMENT OF MARKETING";
+const LOGO_URL = "https://i.imgur.com/5Vr6fMj.png";
+const STORAGE_KEY = "cuCoverGenerator.v3";
+
+const TEACHERS = [
+  {name:"Dr. Sagib Kumar Ghosh",position:"Professor"},
+  {name:"Dr. Tunazzina Sultana",position:"Professor"},
+  {name:"Dr. Hossain Shahid Shohrowardhy",position:"Professor"},
+  {name:"Dr. Mohammed Javed Hossain",position:"Professor"},
+  {name:"Dr. Mohammed Alamgir",position:"Professor"},
+  {name:"Dr. Mohammad Nasir Uddin",position:"Professor"},
+  {name:"Dr. Mir Hossain Sohel",position:"Professor"},
+  {name:"Md. Bazlur Rahman",position:"Professor"},
+  {name:"Dr. Fuad Hasan",position:"Professor"},
+  {name:"Mohammed Shahedul Quader",position:"Professor"},
+  {name:"Dr. Dipanwita Bhattacharjee",position:"Associate Professor"},
+  {name:"Dr. Shanto Banik",position:"Professor"},
+  {name:"Sajib Barua",position:"Associate Professor"},
+  {name:"Sharmin Akter",position:"Associate Professor"},
+  {name:"H.M. Kamrul Hassan",position:"Associate Professor"},
+  {name:"Md. Alauddin",position:"Associate Professor"},
+  {name:"Dr. Zapan Barua",position:"Professor"},
+  {name:"Ummay Salma Khanam",position:"Associate Professor"},
+  {name:"Tania Karim",position:"Associate Professor"},
+  {name:"Imtiaz Uddin Chowdhury",position:"Assistant Professor"},
+  {name:"Saikat Das",position:"Assistant Professor"},
+  {name:"Salma Aktar",position:"Assistant Professor"},
+  {name:"Najma Kabir",position:"Assistant Professor"}
+];
+
+TEACHERS.forEach(t=>{
+  const o = document.createElement("option");
+  o.value = t.name;
+  o.label = t.position;
+  document.getElementById("teachers").appendChild(o);
+});
+
+function autoDesignation(){
+  const name = document.getElementById("tname").value.trim().toLowerCase();
+  const t = TEACHERS.find(x => x.name.toLowerCase() === name);
+  if(t){
+    const sel = document.getElementById("tdes");
+    sel.value = t.position;
+    sel.classList.remove("invalid");
+    document.getElementById("err-tdes").textContent = "";
+  }
+}
+
+const STYLES = [
+  {id:"s2",name:"Traditional Academic", description:"Times New Roman · Stacked",             bg:"repeating-linear-gradient(0deg,#fff 0 7px,#ddd 7px 8px)"},
+  {id:"s1",name:"Classic University",   description:"Lato · Centered · Two columns",         bg:"linear-gradient(#fff 0 100%)"},
+  {id:"s3",name:"Elegant Serif",        description:"Playfair Display + Baskerville",        bg:"linear-gradient(135deg,#fff 48%,#ddd 49%,#fff 50%)"},
+  {id:"s5",name:"Editorial Minimal",    description:"DM Serif Display + Cormorant",          bg:"linear-gradient(180deg,#222 0 12%,#fff 12%)"},
+  {id:"s6",name:"Slab Dotted",          description:"Roboto Slab + Source Sans · Dotted",    bg:"radial-gradient(circle,#555 1px,transparent 1.6px) 0 0/7px 7px,#fff"}
+];
+
+/* Fonts that must be ready before the preview is fitted / PDF is exported */
+const FONT_SPECS = {
+  s1:['400 16px "Lato"','700 16px "Lato"','900 16px "Lato"','italic 400 16px "Lato"'],
+  s2:[],
+  s3:['600 16px "Playfair Display"','700 16px "Playfair Display"','italic 600 16px "Playfair Display"',
+      '400 16px "Libre Baskerville"','700 16px "Libre Baskerville"','italic 400 16px "Libre Baskerville"'],
+  s5:['400 16px "DM Serif Display"','600 16px "Cormorant Garamond"','700 16px "Cormorant Garamond"',
+      'italic 600 16px "Cormorant Garamond"'],
+  s6:['600 16px "Roboto Slab"','700 16px "Roboto Slab"','800 16px "Roboto Slab"',
+      '400 16px "Source Sans 3"','600 16px "Source Sans 3"','700 16px "Source Sans 3"','italic 400 16px "Source Sans 3"']
+};
+
+const REQUIRED = {
+  atitle:"Assignment topic",
+  ctitle:"Course title",
+  ccode:"Course code",
+  tname:"Teacher name",
+  tdes:"Designation",
+  sname:"Student name",
+  sid:"Student ID",
+  sdate:"Submission date"
+};
+
+const fields = ["atitle","ctitle","ccode","tname","tdes","sname","sid","sdate"];
+
+/* ============ PLATFORM DETECTION ============ */
+
+const UA = navigator.userAgent || "";
+const IS_IOS = /iP(hone|ad|od)/.test(UA) ||
+               (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1); // iPadOS
+const IS_ANDROID = /Android/i.test(UA);
+const IS_MOBILE = IS_IOS || IS_ANDROID || /Mobi/i.test(UA);
+
+function todayISO(){
+  const d = new Date();
+  const p = n => String(n).padStart(2,"0");
+  return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate());
+}
+
+function defaults(){
+  return {
+    atitle:"", ctitle:"", ccode:"",
+    tname:"", tdes:"", sname:"", sid:"",
+    sdate:todayISO()
+  };
+}
+
+let current = STYLES[0].id;
+let busy = false;           // true while any export/share/print is in progress (set synchronously)
+const $ = id => document.getElementById(id);
+
+/* ============ HELPERS ============ */
+
+function esc(value){
+  return String(value).replace(/[&<>"']/g,char=>({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[char]));
+}
+
+function val(id){ return esc($(id).value.trim()); }
+
+function row(label,value){
+  return `<tr><td>${label}</td><td>:</td><td>${value || "—"}</td></tr>`;
+}
+
+function fmtDate(value){
+  if(!value) return "";
+  const [year,month,day] = value.split("-").map(Number);
+  if(!year || !month || !day) return "";
+  return new Date(year,month-1,day).toLocaleDateString("en-GB",{
+    day:"numeric",month:"long",year:"numeric"
+  });
+}
+
+const nextFrame = () => new Promise(r => requestAnimationFrame(()=>requestAnimationFrame(r)));
+const delay = ms => new Promise(r => setTimeout(r,ms));
+
+/* links: optional [{href,label,download?}] — rendered safely as real <a> elements
+   so the tap is a genuine user gesture (needed on iOS / Android fallbacks) */
+let statusTimer = null;
+function setStatus(message,type,links){
+  const el = $("status");
+  clearTimeout(statusTimer);
+  if(!message){ el.className = "status"; el.textContent = ""; return; }
+  el.className = "status show "+(type || "info");
+  el.textContent = message;
+
+  if(links && links.length){
+    links.forEach(l=>{
+      el.appendChild(document.createTextNode(" "));
+      const a = document.createElement("a");
+      a.href = l.href;
+      a.textContent = l.label;
+      if(l.download){
+        a.download = l.download;
+      }else{
+        a.target = "_blank";
+        a.rel = "noopener";
+      }
+      el.appendChild(a);
+    });
+  }else if(type === "ok"){
+    statusTimer = setTimeout(()=>setStatus(""),7000);
+  }
+}
+
+/* ============ LOCAL STORAGE ============ */
+
+function save(){
+  try{
+    const data = {};
+    fields.forEach(id => data[id] = $(id).value);
+    localStorage.setItem(STORAGE_KEY,JSON.stringify({style:current,data}));
+  }catch(e){ /* storage unavailable — ignore */ }
+}
+
+function applyData(data){
+  fields.forEach(id => {
+    if(data && typeof data[id] === "string") $(id).value = data[id];
+  });
+}
+
+function restore(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return false;
+    const saved = JSON.parse(raw);
+    if(saved && saved.data) applyData(saved.data);
+    if(saved && STYLES.some(s => s.id === saved.style)) current = saved.style;
+    return true;
+  }catch(e){
+    return false;
+  }
+}
+
+/* ============ STYLE SELECTOR ============ */
+
+function markActiveStyle(){
+  document.querySelectorAll(".sty").forEach(item=>{
+    const on = item.dataset.id === current;
+    item.classList.toggle("active",on);
+    item.setAttribute("aria-pressed",on ? "true" : "false");
+  });
+}
+
+STYLES.forEach(style=>{
+  const button = document.createElement("button");
+  button.type = "button";
+  button.className = "sty";
+  button.dataset.id = style.id;
+
+  const preview = document.createElement("i");
+  preview.style.background = style.bg;
+
+  const name = document.createElement("strong");
+  name.textContent = style.name;
+
+  const desc = document.createElement("small");
+  desc.textContent = style.description;
+
+  button.append(preview,name,desc);
+
+  button.addEventListener("click",()=>{
+    current = style.id;
+    markActiveStyle();
+    render();
+    ensureFonts().then(ok => { if(ok) render(); });
+  });
+
+  $("styles").appendChild(button);
+});
+
+/* ============ LOGO (converted to grayscale, with fallback) ============ */
+
+const logo = {status:"loading",src:""};
+
+function loadLogo(){
+  return new Promise(resolve=>{
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+
+    img.onload = ()=>{
+      try{
+        const max = 700;
+        const sc = Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight));
+        const w = Math.max(1,Math.round(img.naturalWidth*sc));
+        const h = Math.max(1,Math.round(img.naturalHeight*sc));
+        const c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        const x = c.getContext("2d");
+        x.fillStyle = "#fff";
+        x.fillRect(0,0,w,h);
+        x.drawImage(img,0,0,w,h);
+        const d = x.getImageData(0,0,w,h);
+        const p = d.data;
+        for(let i=0;i<p.length;i+=4){
+          let g = 0.299*p[i] + 0.587*p[i+1] + 0.114*p[i+2];
+          g = Math.max(0,Math.min(255,(g-128)*1.15+128));
+          p[i] = p[i+1] = p[i+2] = g;
+          p[i+3] = 255;
+        }
+        x.putImageData(d,0,0);
+        logo.src = c.toDataURL("image/png");
+        logo.status = "ok";
+        c.width = c.height = 0;   // release canvas memory right away
+      }catch(e){
+        logo.status = "failed";
+      }
+      resolve();
+    };
+
+    img.onerror = ()=>{ logo.status = "failed"; resolve(); };
+    img.src = LOGO_URL;
+  });
+}
+
+const logoPromise = loadLogo();
+
+/* ============ FONT LOADING ============ */
+
+async function ensureFonts(){
+  const specs = FONT_SPECS[current] || [];
+  let ok = true;
+
+  try{
+    if(specs.length && document.fonts && document.fonts.load){
+      const timeout = new Promise(r => setTimeout(()=>r("timeout"),8000));
+      const work = Promise.all(specs.map(spec =>
+        document.fonts.load(spec,"AaBbCc 0123").then(list => list.length > 0).catch(()=>false)
+      ));
+      const result = await Promise.race([work,timeout]);
+      if(result === "timeout" || result.includes(false)) ok = false;
+    }
+    if(document.fonts && document.fonts.ready){
+      await Promise.race([document.fonts.ready,new Promise(r => setTimeout(r,2500))]);
+    }
+  }catch(e){
+    ok = false;
+  }
+  return ok;
+}
+
+/* Wait until every <img> inside a node is decoded (logo must be in the PDF) */
+async function waitForImages(root){
+  const imgs = Array.from(root.querySelectorAll("img"));
+  await Promise.all(imgs.map(img=>{
+    if(img.complete && img.naturalWidth > 0){
+      return (img.decode ? img.decode().catch(()=>{}) : Promise.resolve());
+    }
+    return new Promise(res=>{
+      const done = ()=>res();
+      img.addEventListener("load",done,{once:true});
+      img.addEventListener("error",done,{once:true});
+      setTimeout(done,5000);
+    });
+  }));
+}
+
+/* ============ RENDER ============ */
+
+function render(){
+
+  const cover = $("cover");
+  cover.className = "cv "+current;
+
+  const courseTitle = val("ctitle") || "Course Title";
+  const courseCode  = val("ccode");
+  const topic       = val("atitle") || "Assignment Topic";
+  const date        = fmtDate($("sdate").value);
+
+  const teacherRows =
+    row("Name",val("tname"))+
+    row("Designation",val("tdes"))+
+    row("Department","Marketing")+
+    row("University","University of Chittagong");
+
+  const studentRows =
+    row("Name",val("sname"))+
+    row("ID",val("sid"))+
+    row("Department","Marketing");
+
+  let logoHTML;
+  if(logo.status === "ok"){
+    logoHTML = `<img class="logo" src="${logo.src}" alt="University of Chittagong logo">`;
+  }else if(logo.status === "failed"){
+    logoHTML = `<div class="logo logo-fallback">CU</div>`;
+  }else{
+    logoHTML = `<div class="logo"></div>`;
+  }
+
+  cover.innerHTML = `
+
+    <div class="outer-frame"></div>
+    <div class="inner-frame"></div>
+
+    <div class="head">
+      ${logoHTML}
+      <div class="head-text">
+        <div class="uni">${UNI}</div>
+        <div class="dept">${DEPT}</div>
+        <div class="rule"></div>
+      </div>
+    </div>
+
+    <div class="main">
+
+      <div class="course">
+        <div class="course-in">
+
+          <div class="course-label">Course Title &amp; Code</div>
+          <div class="course-title">${courseTitle}</div>
+          ${courseCode ? `<div class="course-code">(${courseCode})</div>` : ""}
+
+          <div class="topic-wrap">
+            <div class="topic-label">Assignment Topic</div>
+            <div class="topic">${topic}</div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="sections">
+
+        <div class="card">
+          <h4>Submitted To</h4>
+          <table>${teacherRows}</table>
+        </div>
+
+        <div class="card">
+          <h4>Submitted By</h4>
+          <table>${studentRows}</table>
+        </div>
+
+      </div>
+
+      <div class="footer">
+        ${date ? `<div class="submission-date">Date of Submission: ${date}</div>` : ""}
+        <div class="footer-rule"></div>
+        <div class="footer-text">University of Chittagong, Chattogram, Bangladesh</div>
+      </div>
+
+    </div>
+  `;
+
+  fitContent();
+  fitPreview();
+}
+
+/* ============ AUTO-FIT: fill the A4 page without overflowing ============ */
+
+function fitContent(){
+  const cover = $("cover");
+  const main = cover.querySelector(".main");
+  if(!main) return;
+
+  let k = 1.1;
+  const apply = () => {
+    cover.style.setProperty("--k",k.toFixed(3));
+    cover.style.setProperty("--kh",Math.min(k,1).toFixed(3));
+  };
+
+  while(k > 0.6){
+    apply();
+    if(main.scrollHeight <= main.clientHeight + 1) break;
+    k = Math.round((k - 0.02) * 1000) / 1000;
+  }
+  apply();
+}
+
+/* ============ PREVIEW SCALING ============ */
+
+function fitPreview(){
+  const scaler = $("scaler");
+  const holder = $("holder");
+  const cover  = $("cover");
+  if(!cover.offsetWidth) return;
+
+  const cs = getComputedStyle(holder);
+  const pad = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
+  const available = Math.max(1,holder.clientWidth - pad);
+  const scale = Math.min(1,available / cover.offsetWidth);
+  const shown = cover.offsetWidth * scale;
+
+  scaler.style.transform = `scale(${scale})`;
+  scaler.style.marginLeft = Math.max(0,(available - shown) / 2)+"px";
+  holder.style.height = (cover.offsetHeight * scale + parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom))+"px";
+}
+
+window.addEventListener("resize",fitPreview);
+window.addEventListener("orientationchange",()=>setTimeout(fitPreview,250));
+if(window.ResizeObserver){
+  new ResizeObserver(fitPreview).observe($("previewBox"));
+}
+
+/* ============ VALIDATION ============ */
+
+function clearErrors(){
+  Object.keys(REQUIRED).forEach(id=>{
+    $(id).classList.remove("invalid");
+    $("err-"+id).textContent = "";
+  });
+}
+
+function validate(){
+  let first = null;
+  Object.keys(REQUIRED).forEach(id=>{
+    const el = $(id);
+    const ok = el.value.trim() !== "";
+    el.classList.toggle("invalid",!ok);
+    $("err-"+id).textContent = ok ? "" : REQUIRED[id]+" is required.";
+    if(!ok && !first) first = el;
+  });
+  if(first){
+    first.scrollIntoView({block:"center",behavior:"smooth"});
+    first.focus({preventScroll:true});
+    setStatus("Please fill in the highlighted required fields.","error");
+    return false;
+  }
+  return true;
+}
+
+/* ============ LIVE INPUT ============ */
+
+fields.forEach(id=>{
+  const handler = ()=>{
+    if(id === "tname") autoDesignation();
+    if($(id).value.trim() !== ""){
+      $(id).classList.remove("invalid");
+      $("err-"+id).textContent = "";
+    }
+    render();
+    save();
+  };
+  $(id).addEventListener("input",handler);
+  $(id).addEventListener("change",handler);
+});
+
+/* ============ BUSY STATE ============ */
+
+let busyBtn = "dlBtn";
+function setBusy(on,label,btnId){
+  busy = on;
+  if(btnId) busyBtn = btnId;
+  ["dlBtn","shareBtn","printBtn","resetBtn"].forEach(id => $(id).disabled = on);
+  const b = $(busyBtn);
+  if(on){
+    b.dataset.old = b.innerHTML;
+    b.innerHTML = label || "Working…";
+  }else if(b.dataset.old){
+    b.innerHTML = b.dataset.old;
+    delete b.dataset.old;
+  }
+}
+
+function cleanName(value){
+  return value.trim().replace(/[^\p{L}\p{N}_-]+/gu,"_").replace(/^_+|_+$/g,"").slice(0,50);
+}
+
+/* ============ PDF ENGINE ============
+   Root causes of the old mobile failures, and how they are fixed:
+
+   1. The PDF was captured while the live preview was being un-scaled inside a
+      narrow, overflow:hidden, transformed container. Now the PDF is built from
+      a standalone CLONE of the real 210×297 mm cover that never touches the
+      scaled preview, so the preview is never modified (and cannot be left
+      broken if export fails).
+   2. pagebreak "avoid-all" could push the whole cover to page 2 (blank page 1)
+      because 297 mm rounds to 1122.52 px. Page-break processing is now minimal
+      and any spill-over page is deleted → exactly one A4 page.
+   3. A fixed scale of 3 exhausts canvas memory on phones (silent blank/black
+      canvas on iOS, crash on low-RAM Android). The scale is now chosen by
+      device capability, the canvas is validated, and rendering automatically
+      retries at a lower scale if it comes out empty or throws.
+   4. Fonts and the logo are awaited and the layout is recalculated with the
+      final fonts right before the clone is taken.
+   5. Mobile text auto-sizing is disabled so text can't inflate and overflow.
+*/
+
+/* ---- Blob URL management (single active URL, always cleaned up) ---- */
+
+let activeUrl = null, activeUrlTimer = null;
+
+function releaseBlobUrl(){
+  clearTimeout(activeUrlTimer);
+  activeUrlTimer = null;
+  if(activeUrl){
+    try{ URL.revokeObjectURL(activeUrl); }catch(e){}
+    activeUrl = null;
+  }
+}
+
+function newBlobUrl(blob){
+  releaseBlobUrl();
+  activeUrl = URL.createObjectURL(blob);
+  // keep it long enough for the "tap here" fallback links to keep working
+  activeUrlTimer = setTimeout(releaseBlobUrl,10*60*1000);
+  return activeUrl;
+}
+
+window.addEventListener("pagehide",releaseBlobUrl);
+
+/* ---- Render settings ---- */
+
+function pickScales(w,h){
+  const mem = navigator.deviceMemory || 0;     // undefined on iOS/Firefox
+  let first;
+  if(!IS_MOBILE)       first = 3;              // desktop: ~288 dpi
+  else if(IS_IOS)      first = 2;              // iOS canvas memory is strict (~192 dpi)
+  else if(mem >= 6)    first = 2.5;
+  else if(mem > 0 && mem <= 1) first = 1.5;
+  else                 first = 2;
+
+  const maxPixels = IS_MOBILE ? 8e6 : 16e6;    // stay well under browser canvas limits
+  const cap = Math.sqrt(maxPixels / (w*h));
+
+  const ladder = [3,2.5,2,1.5,1.25]
+    .filter(s => s <= first + 1e-6)
+    .map(s => Math.round(Math.min(s,cap)*100)/100);
+
+  return Array.from(new Set(ladder));
+}
+
+function removeExportOverlays(){
+  document.querySelectorAll(".html2pdf__overlay").forEach(n => n.remove());
+}
+
+/* Detached clone of the real A4 cover (inline --k/--kh are cloned too).
+   It never lives inside the scaled preview. */
+function buildExportNode(){
+  const node = $("cover").cloneNode(true);
+  node.style.transform = "none";
+  node.style.margin = "0";
+  node.style.boxShadow = "none";
+  return node;
+}
+
+/* Detects the "silent failure" canvas (all transparent / all white) */
+function isCanvasBlank(canvas){
+  try{
+    const ctx = canvas.getContext("2d");
+    if(!ctx) return false;
+    const w = canvas.width, h = canvas.height;
+    const band = Math.min(24,h);
+    for(const f of [0.25,0.5,0.75]){
+      const y = Math.max(0,Math.min(h-band,Math.round(h*f)));
+      const d = ctx.getImageData(0,y,w,band).data;
+      for(let i=0;i<d.length;i+=4){
+        if(d[i+3] > 0 && d[i] < 200) return false;   // found ink (frame/text)
+      }
+    }
+    return true;
+  }catch(e){
+    return false;   // cannot inspect → assume fine
+  }
+}
+
+function assertCanvas(canvas){
+  if(!canvas || !canvas.width || !canvas.height){
+    throw new Error("The browser returned an empty canvas (probably out of memory).");
+  }
+  const ratio = canvas.height / canvas.width;
+  if(ratio < 1.38 || ratio > 1.45){
+    throw new Error("Unexpected page proportions while rendering.");
+  }
+  if(isCanvasBlank(canvas)){
+    throw new Error("The rendered page was blank (probably out of memory).");
+  }
+}
+
+async function renderPdfBlob(node,filename,scale,w,h){
+  let canvasRef = null;
+
+  const opt = {
+    margin:0,
+    filename,
+    image:{type:"jpeg",quality:0.95},
+    html2canvas:{
+      scale,
+      useCORS:true,
+      allowTaint:false,
+      backgroundColor:"#ffffff",
+      scrollX:0,
+      scrollY:0,
+      logging:false,
+      imageTimeout:15000,
+      windowWidth:Math.max(1000,w+50),
+      windowHeight:Math.max(1400,h+50)
+    },
+    jsPDF:{unit:"mm",format:"a4",orientation:"portrait",compress:true},
+    pagebreak:{mode:["css"]}      // no avoid-all: it could push the cover onto page 2
+  };
+
+  try{
+    const blob = await html2pdf()
+      .set(opt)
+      .from(node)
+      .toCanvas()
+      .get("canvas")
+      .then(canvas=>{
+        canvasRef = canvas;
+        assertCanvas(canvas);
+      })
+      .toImg()
+      .toPdf()
+      .get("pdf")
+      .then(pdf=>{
+        // Guarantee exactly one A4 page (rounding can create a spill-over page)
+        while(pdf.internal.getNumberOfPages() > 1){
+          pdf.deletePage(pdf.internal.getNumberOfPages());
+        }
+      })
+      .outputPdf("blob");
+
+    if(!blob || !blob.size) throw new Error("The PDF file came out empty.");
+    return blob;
+  }finally{
+    if(canvasRef){
+      try{ canvasRef.width = canvasRef.height = 0; }catch(e){}   // free memory immediately
+    }
+  }
+}
+
+async function makePdf(){
+  removeExportOverlays();
+
+  await logoPromise;
+  const fontsOk = await ensureFonts();
+
+  render();                       // re-fit layout with the final fonts + logo
+  await nextFrame();
+
+  const live = $("cover");
+  await waitForImages(live);
+
+  const w = live.offsetWidth, h = live.offsetHeight;
+  const filename =
+    (cleanName($("sname").value) || "Student")+"_"+
+    (cleanName($("ccode").value) || "Course")+"_Cover.pdf";
+
+  const scales = pickScales(w,h);
+  let lastError = null;
+
+  try{
+    for(let i=0;i<scales.length;i++){
+      const node = buildExportNode();
+      try{
+        const blob = await renderPdfBlob(node,filename,scales[i],w,h);
+        return {blob,filename,fontsOk,scale:scales[i]};
+      }catch(err){
+        lastError = err;
+        console.warn("PDF render failed at scale "+scales[i]+":",err);
+        removeExportOverlays();
+        await delay(250);          // give the browser a moment to reclaim memory
+      }
+    }
+    throw lastError || new Error("PDF rendering failed.");
+  }finally{
+    removeExportOverlays();
+    fitPreview();                  // always restore the live preview scaling
+  }
+}
+
+/* ---- Delivery ---- */
+
+/* Android / desktop: programmatic download from a Blob URL.
+   iOS Safari: no auto-download (unreliable) → caller shows a tappable "Open PDF" link. */
+function deliverFile(blob,filename){
+  const url = newBlobUrl(blob);
+  if(IS_IOS) return {mode:"open",url};
+
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = filename;
+  a.rel = "noopener";
+  a.style.display = "none";
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>a.remove(),1000);
+  return {mode:"download",url};
+}
+
+async function preflight(action){
+  if(!window.html2pdf){
+    setStatus("The PDF library could not be loaded. Check your internet connection and reload the page.","error");
+    return false;
+  }
+
+  await logoPromise;
+  if(logo.status === "failed"){
+    if(!confirm("The university logo could not be loaded.\n\n"+action+" with a plain \"CU\" placeholder seal instead?")) return false;
+  }
+  return true;
+}
+
+async function downloadPDF(){
+  if(busy) return;                       // block duplicate requests
+  if(!validate()) return;
+
+  setBusy(true,"Generating PDF…","dlBtn");   // lock synchronously, before any await
+  try{
+    if(!(await preflight("Export"))) return;
+
+    setStatus("Preparing your cover page…","info");
+    const {blob,filename,fontsOk} = await makePdf();
+    const res = deliverFile(blob,filename);
+
+    const fontNote = fontsOk ? "" :
+      " Some web fonts did not load, so fallback fonts may have been used — check your connection and try again for exact typography.";
+    const type = fontsOk ? "ok" : "warn";
+
+    if(res.mode === "open"){
+      setStatus("Your PDF is ready. Tap to open it, then use the Share button to save to Files."+fontNote,type,
+        [{href:res.url,label:"Open PDF"}]);
+    }else if(IS_MOBILE){
+      setStatus("PDF downloaded: "+filename+". If nothing happened, tap here:"+fontNote,type,
+        [{href:res.url,label:"Download again",download:filename}]);
+    }else{
+      setStatus("PDF downloaded: "+filename+fontNote,type);
+    }
+  }catch(error){
+    console.error("PDF Error:",error);
+    setStatus("PDF generation failed: "+(error && error.message ? error.message : "unknown error")+". Please try again.","error");
+  }finally{
+    removeExportOverlays();
+    setBusy(false);
+    fitPreview();
+  }
+}
+
+/* ---- Share (WhatsApp etc.) ---- */
+
+let pdfCache = null;   // {sig,blob,filename}
+
+function formSignature(){
+  return JSON.stringify([current,fields.map(id => $(id).value)]);
+}
+
+async function shareFile(blob,filename){
+  let file = null;
+  try{ file = new File([blob],filename,{type:"application/pdf"}); }catch(e){ file = null; }
+
+  if(file && navigator.share && navigator.canShare && navigator.canShare({files:[file]})){
+    try{
+      await navigator.share({files:[file],title:filename,text:"Assignment cover page"});
+      pdfCache = null;
+      setStatus("Share sheet opened. Choose WhatsApp to send the PDF.","ok");
+    }catch(e){
+      if(e && e.name === "AbortError"){
+        setStatus("Sharing cancelled.","info");
+      }else if(e && e.name === "NotAllowedError"){
+        // Browser requires a fresh tap after the long PDF generation
+        pdfCache = {sig:formSignature(),blob,filename};
+        setStatus("PDF is ready. Tap “Share PDF on WhatsApp” once more to send it.","warn");
+      }else{
+        throw e;
+      }
+    }
+    return;
+  }
+
+  // Fallback for browsers that cannot attach files (most desktop browsers, older mobile browsers)
+  const res = deliverFile(blob,filename);
+  const wa = "https://wa.me/?text="+encodeURIComponent("Assignment cover page: "+filename);
+
+  if(IS_MOBILE){
+    // window.open after a long async task is blocked on phones → offer tappable links
+    const links = [];
+    if(res.mode === "open") links.push({href:res.url,label:"Open PDF"});
+    else links.push({href:res.url,label:"Download again",download:filename});
+    links.push({href:wa,label:"Open WhatsApp"});
+    setStatus("This browser can't attach files directly. Save the PDF, then open WhatsApp and attach it:","warn",links);
+  }else{
+    window.open(wa,"_blank","noopener");
+    setStatus("This browser can't attach files directly. The PDF was downloaded and WhatsApp was opened. Attach the downloaded file in the chat.","warn");
+  }
+}
+
+async function sharePDF(){
+  if(busy) return;
+
+  // Ready PDF from a previous tap: share immediately (keeps the user gesture alive)
+  if(pdfCache && pdfCache.sig === formSignature()){
+    const {blob,filename} = pdfCache;
+    setBusy(true,"Sharing…","shareBtn");
+    try{
+      await shareFile(blob,filename);
+    }catch(error){
+      console.error("Share error:",error);
+      setStatus("Sharing failed: "+(error && error.message ? error.message : "unknown error"),"error");
+    }finally{
+      setBusy(false);
+    }
+    return;
+  }
+  pdfCache = null;
+
+  if(!validate()) return;
+
+  setBusy(true,"Preparing PDF…","shareBtn");     // lock synchronously
+  try{
+    if(!(await preflight("Share"))) return;
+
+    setStatus("Preparing your PDF for sharing…","info");
+    const {blob,filename} = await makePdf();
+    await shareFile(blob,filename);
+  }catch(error){
+    console.error("Share error:",error);
+    setStatus("Sharing failed: "+(error && error.message ? error.message : "unknown error")+". Try Download PDF instead.","error");
+  }finally{
+    removeExportOverlays();
+    setBusy(false);
+    fitPreview();
+  }
+}
+
+/* ============ PRINT ============ */
+
+async function printCover(){
+  if(busy) return;
+  if(!validate()) return;
+
+  setBusy(true,"Preparing print…","printBtn");
+  let proceed = true;
+  try{
+    await logoPromise;
+    if(logo.status === "failed"){
+      if(!confirm("The university logo could not be loaded.\n\nPrint with a plain \"CU\" placeholder seal instead?")) proceed = false;
+    }
+    if(proceed){
+      await ensureFonts();
+      render();
+      await nextFrame();
+    }
+  }finally{
+    setBusy(false);
+  }
+  if(!proceed) return;
+  setStatus("");
+  window.print();
+}
+
+/* ============ RESET ============ */
+
+function resetForm(){
+  if(busy) return;
+  if(!confirm("Reset the form?\n\nAll entered information will be cleared and the saved data removed.")) return;
+
+  try{ localStorage.removeItem(STORAGE_KEY); }catch(e){}
+
+  pdfCache = null;
+  releaseBlobUrl();
   applyData(defaults());
   current = STYLES[0].id;
   clearErrors();
