@@ -1,61 +1,59 @@
 {
     "departments": [
-        [
-            "Marketing",
-            "Accounting",
-            "Anthropology",
-            "Arabic",
-            "Bangladesh Studies",
-            "Biochemistry and Molecular Biology",
-            "Bangla",
-            "Banking and Insurance",
-            "Botany",
-            "Communication and Journalism",
-            "Criminology and Police Science",
-            "Computer Science and Engineering",
-            "Chemistry",
-            "Development Studies",
-            "Dramatics",
-            "Electrical and Electronic Engineering",
-            "Economics",
-            "English",
-            "Environmental Science",
-            "Finance",
-            "Institute of Fine Arts",
-            "Fisheries",
-            "Forestry and Environmental Sciences",
-            "Genetic Engineering and Biotechnology",
-            "Geography and Environmental Studies",
-            "Human Resource Management",
-            "History",
-            "International Relations",
-            "Institute of Education and Research",
-            "Institute of Modern Languages",
-            "Institute of Marine Sciences and Fisheries",
-            "Islamic History and Culture",
-            "Islamic Studies",
-            "Jamal Nazrul Islam Research Centre for Mathematical and Physical Sciences",
-            "Law",
-            "Management",
-            "Mathematics",
-            "Microbiology",
-            "Music",
-            "Oceanography",
-            "Physical Education and Sports Science",
-            "Pali",
-            "Persian Language and Literature",
-            "Pharmacy",
-            "Philosophy",
-            "Physics",
-            "Political Science",
-            "Psychology",
-            "Public Administration",
-            "Sanskrit",
-            "Sociology",
-            "Soil Science",
-            "Statistics",
-            "Zoology"
-        ]
+        "Marketing",
+        "Accounting",
+        "Anthropology",
+        "Arabic",
+        "Bangladesh Studies",
+        "Biochemistry and Molecular Biology",
+        "Bangla",
+        "Banking and Insurance",
+        "Botany",
+        "Communication and Journalism",
+        "Criminology and Police Science",
+        "Computer Science and Engineering",
+        "Chemistry",
+        "Development Studies",
+        "Dramatics",
+        "Electrical and Electronic Engineering",
+        "Economics",
+        "English",
+        "Environmental Science",
+        "Finance",
+        "Institute of Fine Arts",
+        "Fisheries",
+        "Forestry and Environmental Sciences",
+        "Genetic Engineering and Biotechnology",
+        "Geography and Environmental Studies",
+        "Human Resource Management",
+        "History",
+        "International Relations",
+        "Institute of Education and Research",
+        "Institute of Modern Languages",
+        "Institute of Marine Sciences and Fisheries",
+        "Islamic History and Culture",
+        "Islamic Studies",
+        "Jamal Nazrul Islam Research Centre for Mathematical and Physical Sciences",
+        "Law",
+        "Management",
+        "Mathematics",
+        "Microbiology",
+        "Music",
+        "Oceanography",
+        "Physical Education and Sports Science",
+        "Pali",
+        "Persian Language and Literature",
+        "Pharmacy",
+        "Philosophy",
+        "Physics",
+        "Political Science",
+        "Psychology",
+        "Public Administration",
+        "Sanskrit",
+        "Sociology",
+        "Soil Science",
+        "Statistics",
+        "Zoology"
     ],
     "teachers": [
         {
@@ -172,6 +170,356 @@
             "name": "Najma Kabir",
             "designation": "Assistant Professor",
             "department": "Marketing"
+        },
+        {
+            "name": "Dr. Ahmad Salahuddin",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Md. Abdur Rahman",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Mohammad Ayub Islam",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Prof. Md. Helal Uddin Nizami",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Md. Salim Uddin",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Md. Anwarul Kabir",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Bidhan Chandra Mazumder",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Md. Iqbal Hossain",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Ali Arshad Chowdhury",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Mohammad Morshedur Rahman",
+            "designation": "Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Shahed Bin Sadeque",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Rumana Akter",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Sumon Bhattacharjee",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Mouri Dey",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Nasrin Jahan Nasu",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Kowsar Hamid",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Mohammad Shafiur Rahman Chowdhury",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Thasinul Abedin",
+            "designation": "Associate Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Shimul Chakraborty",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Rakibul Islam Mayshan",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Sanjib Sutra Dhar",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Zahedul Islam",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Tohid-Uz-Zaman Khan",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Israth Sultana",
+            "designation": "Assistant Professor",
+            "department": "Accounting"
+        },
+        {
+            "name": "Md. Sabuj Hossain",
+            "designation": "Lecturer",
+            "department": "Accounting"
+        },
+        {
+            "name": "Shamim Akter, ACA",
+            "designation": "Lecturer",
+            "department": "Accounting"
+        },
+        {
+            "name": "Sadia Islam Taspia",
+            "designation": "Lecturer",
+            "department": "Accounting"
+        },
+        {
+            "name": "Dr. Farid Uddin Ahamed",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Nasir Uddin",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "M Ala Uddin",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Khadija Mitu",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr. Nur Mohammud Sajjadul Hoque Sumon",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Md. Ashrafuzzaman",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr. Md. Anwar Hossain",
+            "designation": "Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Tanjeem Afreen",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr Nasreen Akhter",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr. S M Sadat al Sajib",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Muhammad Kazim Nur Sohad, PhD",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr. Moshreka Aditi Huq",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Faria Mahjabeen",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Md. Faruk Hossain",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Tazrin-A- Jakea",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Md. Ashadul Haque",
+            "designation": "Associate Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Tanima Sultana, PhD.",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Sabiha Raiyen Shoshi",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Md. Daiyan Belal",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Sadaka Tamanna",
+            "designation": "Assistant Professor",
+            "department": "Anthropology"
+        },
+        {
+            "name": "Dr. A. K. M. Abdul Quader",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. A. S. M. Abdul Mannan Chowdhury",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mr. Mohammad Ismail Chowdhury",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mr. Muhammad Yunus",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mr. Mohammad Shajaat Ullah Faruqi",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mr. Mohammad Neyamat Ullah",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mohammad Gias Uddin Talukder",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mohammad Nurul Islam",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mr. Mohammad Farid Uddin",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. A.M.Kazi Mohammad Harun ur Rashid",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mohammad Nezam Uddin",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mohammad Zafar Ullah",
+            "designation": "Associate Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Muhammad Noor Hossain",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Md. Amir Hossain",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mohammad Solaiman",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mohammad Shafi Ullah Kutubi",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Muhammad Junaidul Islam",
+            "designation": "Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Dr. Mufti Humayun kabir",
+            "designation": "Associate Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mohammad Osman Mehedi",
+            "designation": "Associate Professor",
+            "department": "Arabic"
+        },
+        {
+            "name": "Md. Rabiul Ahsan",
+            "designation": "Lecturer",
+            "department": "Arabic"
+        },
+        {
+            "name": "Mahmudul Hasan",
+            "designation": "Lecturer",
+            "department": "Arabic"
+        },
+        {
+            "name": "Md.Naimul Hoque",
+            "designation": "Lecturer",
+            "department": "Arabic"
+        },
+        {
+            "name": "Md. Omar Faruq",
+            "designation": "Lecturer",
+            "department": "Arabic"
         }
     ]
 }
