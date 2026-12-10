@@ -2,12 +2,15 @@
     "departments": [
         "Marketing",
         "Accounting",
+        "Finance",
+        "Human Resource Management",
+        "Banking and Insurance",
+        "Management",
         "Anthropology",
         "Arabic",
         "Bangladesh Studies",
         "Biochemistry and Molecular Biology",
         "Bangla",
-        "Banking and Insurance",
         "Botany",
         "Communication and Journalism",
         "Criminology and Police Science",
@@ -19,13 +22,11 @@
         "Economics",
         "English",
         "Environmental Science",
-        "Finance",
         "Institute of Fine Arts",
         "Fisheries",
         "Forestry and Environmental Sciences",
         "Genetic Engineering and Biotechnology",
         "Geography and Environmental Studies",
-        "Human Resource Management",
         "History",
         "International Relations",
         "Institute of Education and Research",
@@ -35,7 +36,6 @@
         "Islamic Studies",
         "Jamal Nazrul Islam Research Centre for Mathematical and Physical Sciences",
         "Law",
-        "Management",
         "Mathematics",
         "Microbiology",
         "Music",
@@ -520,6 +520,381 @@
             "name": "Md. Omar Faruq",
             "designation": "Lecturer",
             "department": "Arabic"
+        },
+        {
+            "name": "Dr. Begum Ismat Ara Huq",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammad Saleh Jahur",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammed Shamim Uddin Khan",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Jannat Ara Parveen",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammad Nesarul Karim",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "S M NASRUL QUADIR",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammad Akter Hossan",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. S. M. Sohrab Uddin",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammed Jamal Uddin",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Suraiya Nazneen",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammad Hasmat Ali",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Firoja Akter Khanam",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Shahadat Hossain",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Shahadat Hossain",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mostafa Ali",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Mohammed Ziaul Hoque",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Anupam Das Gupta",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Md. Abdullah Al Hasan",
+            "designation": "Associate Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Md Mohiuddin Chowdhury",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Dr. Awlad Hosen Sagar",
+            "designation": "Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Md. Tamim Mahamud Foisal",
+            "designation": "Associate Professor",
+            "department": "Finance"
+        },
+        {
+            "name": "Mahira Shamim",
+            "designation": "Lecturer",
+            "department": "Finance"
+        },
+        {
+            "name": "Tasfika Khanam",
+            "designation": "Lecturer",
+            "department": "Finance"
+        },
+        {
+            "name": "Mohammad Robaitur Rahat",
+            "designation": "Lecturer",
+            "department": "Finance"
+        },
+        {
+            "name": "A. F. M. Aowrangazab, PhD",
+            "designation": "Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Md. Aftab Uddin, PhD",
+            "designation": "Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Shanewaz Mahmood Sohel",
+            "designation": "Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "MD. KAFIL UDDIN",
+            "designation": "Associate Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Dr. Md. Ashraful Alam",
+            "designation": "Associate Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Samina Afrin, PhD",
+            "designation": "Associate Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Abdullah Al Mamun",
+            "designation": "Assistant Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "AYESHA AKTER",
+            "designation": "Assistant Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Mohammed Rafiqul Islam",
+            "designation": "Assistant Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Salma Begum",
+            "designation": "Assistant Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Mohammad Tamzid Hossain",
+            "designation": "Assistant Professor",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Ayeasatul Kobra",
+            "designation": "Lecturer",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Sadia Akram",
+            "designation": "Lecturer",
+            "department": "Human Resource Management"
+        },
+        {
+            "name": "Dr. Tanvir Mohammad Hayder Arif",
+            "designation": "Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "TASLIMA AKTHER",
+            "designation": "Assistant Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Anamul Haque",
+            "designation": "Associate Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Md. Abu Bakkar Siddik",
+            "designation": "Assistant Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Mohammad Rifat Rahman",
+            "designation": "Assistant Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Rubayet Hasan",
+            "designation": "Assistant Professor",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Md. Noman Siddik",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Rabeya Akter",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Md. Asraful Islam",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Dr. Mohammed Shahed Rajon",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Hassan Md. Rafi",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Md. Mufidur Rahman",
+            "designation": "Lecturer",
+            "department": "Banking and Insurance"
+        },
+        {
+            "name": "Dr. Mohammad Abu Taher",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Mohammed Abdullah Mamun",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Md Moazzam Husain",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Shelina Akhter",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Md. Sahidur Rahman",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Abu Mohammad Atiqur Rahman Rahman",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Zahurul Alam",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Shameema Ferdausy",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "A. K. M. Tafzal Haque",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Mohammad Khaled Afzal",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Mohammad Harisur Rahman Hawladar",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Sharmeen Ahmed",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Mohammad Abul Bashar",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Mohammad Shahab Uddin",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dr. Mohammad Mizanur Rahman Chowdhury",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Md. Sharfuddin Rahsed",
+            "designation": "Associate Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Anupam Kumar Das, PhD",
+            "designation": "Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Swadip Bhattacharjee",
+            "designation": "Associate Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Tarik Raihan",
+            "designation": "Assistant Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Shetu Ranjan Biswas",
+            "designation": "Assistant Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Mohammad Sarwar Alam",
+            "designation": "Assistant Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Sharmin Akther",
+            "designation": "Associate Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Kazi Sirajum Munira",
+            "designation": "Assistant Professor",
+            "department": "Management"
+        },
+        {
+            "name": "Dipa Das",
+            "designation": "Lecturer",
+            "department": "Management"
+        },
+        {
+            "name": "Kazi Romana Akter",
+            "designation": "Lecturer",
+            "department": "Management"
+        },
+        {
+            "name": "Chowdhury Ummeh Kulsum (Tasnuva)",
+            "designation": "Assistant Professor",
+            "department": "Management"
         }
     ]
 }
