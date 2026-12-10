@@ -1,122 +1,177 @@
 {
-  "departments": [
-    "Marketing"
-  ],
-  "teachers": [
-    {
-      "name": "Dr. Sagib Kumar Ghosh",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Tunazzina Sultana",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Hossain Shahid Shohrowardhy",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Mohammed Javed Hossain",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Mohammed Alamgir",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Mohammad Nasir Uddin",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Mir Hossain Sohel",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Md. Bazlur Rahman",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Fuad Hasan",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Mohammed Shahedul Quader",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Dipanwita Bhattacharjee",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Shanto Banik",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Sajib Barua",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Sharmin Akter",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "H.M. Kamrul Hassan",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Md. Alauddin",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Dr. Zapan Barua",
-      "designation": "Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Ummay Salma Khanam",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Tania Karim",
-      "designation": "Associate Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Imtiaz Uddin Chowdhury",
-      "designation": "Assistant Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Saikat Das",
-      "designation": "Assistant Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Salma Aktar",
-      "designation": "Assistant Professor",
-      "department": "Marketing"
-    },
-    {
-      "name": "Najma Kabir",
-      "designation": "Assistant Professor",
-      "department": "Marketing"
-    }
-  ]
+    "departments": [
+        [
+            "Marketing",
+            "Accounting",
+            "Anthropology",
+            "Arabic",
+            "Bangladesh Studies",
+            "Biochemistry and Molecular Biology",
+            "Bangla",
+            "Banking and Insurance",
+            "Botany",
+            "Communication and Journalism",
+            "Criminology and Police Science",
+            "Computer Science and Engineering",
+            "Chemistry",
+            "Development Studies",
+            "Dramatics",
+            "Electrical and Electronic Engineering",
+            "Economics",
+            "English",
+            "Environmental Science",
+            "Finance",
+            "Institute of Fine Arts",
+            "Fisheries",
+            "Forestry and Environmental Sciences",
+            "Genetic Engineering and Biotechnology",
+            "Geography and Environmental Studies",
+            "Human Resource Management",
+            "History",
+            "International Relations",
+            "Institute of Education and Research",
+            "Institute of Modern Languages",
+            "Institute of Marine Sciences and Fisheries",
+            "Islamic History and Culture",
+            "Islamic Studies",
+            "Jamal Nazrul Islam Research Centre for Mathematical and Physical Sciences",
+            "Law",
+            "Management",
+            "Mathematics",
+            "Microbiology",
+            "Music",
+            "Oceanography",
+            "Physical Education and Sports Science",
+            "Pali",
+            "Persian Language and Literature",
+            "Pharmacy",
+            "Philosophy",
+            "Physics",
+            "Political Science",
+            "Psychology",
+            "Public Administration",
+            "Sanskrit",
+            "Sociology",
+            "Soil Science",
+            "Statistics",
+            "Zoology"
+        ]
+    ],
+    "teachers": [
+        {
+            "name": "Dr. Sagib Kumar Ghosh",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Tunazzina Sultana",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Hossain Shahid Shohrowardhy",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Mohammed Javed Hossain",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Mohammed Alamgir",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Mohammad Nasir Uddin",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Mir Hossain Sohel",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Md. Bazlur Rahman",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Fuad Hasan",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Mohammed Shahedul Quader",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Dipanwita Bhattacharjee",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Shanto Banik",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Sajib Barua",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Sharmin Akter",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "H.M. Kamrul Hassan",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Md. Alauddin",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Dr. Zapan Barua",
+            "designation": "Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Ummay Salma Khanam",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Tania Karim",
+            "designation": "Associate Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Imtiaz Uddin Chowdhury",
+            "designation": "Assistant Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Saikat Das",
+            "designation": "Assistant Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Salma Aktar",
+            "designation": "Assistant Professor",
+            "department": "Marketing"
+        },
+        {
+            "name": "Najma Kabir",
+            "designation": "Assistant Professor",
+            "department": "Marketing"
+        }
+    ]
 }
